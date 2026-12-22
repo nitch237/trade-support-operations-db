@@ -35,7 +35,7 @@ instruments ──┬── trades ──┬── executions
 | 6 | **Price anomaly detection** | Window-function based outlier detection — trades priced well outside the day's typical range for that instrument. |
 | 7 | **Settlement fail report** | End-of-day / overnight batch check for late or failed settlements. |
 
-Each query file is commented with **why** an analyst would run it, not just what it does — that's deliberate, since in an interview you want to narrate the business reasoning, not just the SQL syntax.
+Each query file is commented with **why** an analyst would run it, not just what it does.
 
 ## Files
 
@@ -54,10 +54,5 @@ psql trade_support_db -f 02_seed_data.sql
 psql trade_support_db -f 03_troubleshooting_queries.sql
 ```
 
-(The logic has also been validated against SQLite during development — see `test/` — so it will run on most mainstream RDBMS with only minor syntax adjustments, e.g. `SERIAL` → `AUTOINCREMENT`, `EXTRACT(EPOCH FROM ...)` → `julianday(...)`.)
+(The logic has also been validated against SQLite during development, so it will run on most mainstream RDBMS with only minor syntax adjustments, e.g. `SERIAL` → `AUTOINCREMENT`, `EXTRACT(EPOCH FROM ...)` → `julianday(...)`.)
 
-## Talking points for interview
-
-- **Query 3 (SLA breach)** is the one to lead with — it's the report that actually gets shown to management, and it shows you can join reference data (SLA targets) against transactional data to produce a governance metric, not just retrieve rows.
-- **Query 6 (price anomaly)** shows window function usage (`AVG() OVER (PARTITION BY ...)`) without a self-join — a step up from basic `GROUP BY` and a good one to mention if asked "what's the most advanced SQL you've written."
-- **Query 2 and 7** map directly onto the "first-line support rota... early shift for resolving overnight batch issues" language in the CIT Business Support JD — you can literally say "this is the kind of check I'd run at the start of that shift."
