@@ -192,8 +192,7 @@ ORDER BY ABS(100.0 * (price - daily_avg_price) / daily_avg_price) DESC;
 -- Why: End-of-day / overnight batch check — trades that either
 -- settled later than expected, or are past their expected settlement
 -- date and still not settled at all. This is the kind of check that
--- feeds the "early shift resolving overnight batch issues" rota
--- mentioned in the job description.
+-- helps an early shift pick up overnight batch issues.
 -- ---------------------------------------------------------------------
 
 SELECT
